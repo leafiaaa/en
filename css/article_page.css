@@ -520,14 +520,15 @@ body:has(.article-page) {
   margin-top: var(--space-12);
   text-align: right;
 }
-.article-page__more a {
+.article-page__more a,
+.article-page__more a:visited {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   font-family: var(--font-en);
   font-weight: var(--weight-semibold);
   font-size: 16px;
-  color: var(--color-blue);
+  color: #0156d7; /* same blue as "See more articles" */
   text-decoration: none;
   transition: gap 0.2s;
 }
