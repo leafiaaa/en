@@ -1,113 +1,53 @@
-<nav class="navbar">
-  <a href="home/" class="navbar__logo">
-    <img src="assets/images/xNinja_logo.webp" alt="xNinja" />
-  </a>
+<header class="site-header">
+  <nav class="nav" aria-label="Main">
+    <a class="nav__logo" href="home/" aria-label="xNinja AI Workhub – home">
+      <img src="assets/images/nav/xninja-logo.svg" alt="xNinja | AI Workhub" width="308" height="35">
+    </a>
 
-  <ul class="navbar__links">
-    <li><a href="about/">About Us</a></li>
-    <li class="navbar__item navbar__has-mega">
-      <a
-        class="navbar__products-trigger"
-        aria-haspopup="true"
-        aria-expanded="false"
-        >Skills</a
-      >
-      <div class="mega" role="menu" aria-label="Products">
-        <h3 class="mega__title">xNinja Skills</h3>
-        <ul class="mega__list">
-          <li>
-            <a class="mega__link" href="skills/bpm/" role="menuitem">
-              <span>Business Process Management</span>
-              <span class="mega__chev" aria-hidden="true">&gt;</span>
-            </a>
-          </li>
-          <li>
-            <a class="mega__link" href="skills/km/" role="menuitem">
-              <span>Knowledge Management</span>
-              <span class="mega__chev" aria-hidden="true">&gt;</span>
-            </a>
-          </li>
-        </ul>
-      </div>
-    </li>
-    <li><a href="articles/">Articles</a></li>
-    <li>
-      <a
-        href="https://www.hundredplus.com/ecoform/jsQZ"
-        target="_blank"
-        class="navbar__cta"
-        data-demo-open
-        >Book a Demo</a
-      >
-    </li>
-  </ul>
-
-  <div class="navbar__lang">
-    <button
-      class="lang-toggle"
-      id="langToggle"
-      type="button"
-      aria-haspopup="true"
-      aria-expanded="false"
-      aria-controls="langDropdown"
-    >
-      <span id="langCurrent">EN</span>
-      <svg class="lang-arrow" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-        <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+      <span class="visually-hidden">Menu</span>
+      <span class="nav__toggle-bar"></span>
     </button>
-    <div class="lang-dropdown" id="langDropdown" role="menu">
-      <a href="https://www.xninja.biz/en/" lang="en" hreflang="en" role="menuitem" aria-current="true">English</a>
-      <a href="https://www.xninja.biz/tw/" lang="zh-Hant-TW" hreflang="zh-Hant-TW" role="menuitem">繁體中文</a>
-      <a href="https://www.xninja.biz/th/" lang="th" hreflang="th" role="menuitem">ไทย</a>
-      <a href="https://www.xninja.biz/idn/" lang="id" hreflang="id" role="menuitem">Bahasa Indonesia</a>
-    </div>
-  </div>
 
-  <button class="navbar__hamburger" id="hamburger" aria-label="Open menu">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
-
-<div class="navbar__drawer" id="navDrawer">
-  <ul>
-    <li class="drawer__links">
-      <a href="about/">About Us</a>
-    </li>
-    <li class="drawer-item drawer-has-sub">
-      <button class="dropdown__button" onclick="toggleSubMenu(this)">
-        <span class="drawer__links">Skills</span>
-        <svg
-          class="lang-arrow"
-          width="10"
-          height="6"
-          viewBox="0 0 10 6"
-          fill="none"
-        >
-          <path
-            d="M1 1L5 5L9 1"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"
-          />
-        </svg>
-      </button>
-      <ul class="drawer__submenu">
-        <li><a href="skills/bpm/">Business Process Management</a></li>
-        <li><a href="skills/km/">Knowledge Management</a></li>
+    <div class="nav__menu" id="nav-menu">
+      <ul class="nav__links">
+        <li><a class="nav__link" href="about/">About Us</a></li>
+        <li class="nav__item dropdown">
+          <button class="nav__link dropdown__btn" type="button" aria-expanded="false" aria-controls="skills-menu">
+            Skills <img src="assets/images/nav/chevron-down.svg" alt="" width="20" height="20">
+          </button>
+          <div class="dropdown__menu mega" id="skills-menu" hidden>
+            <p class="mega__head">Master Skills</p>
+            <ul class="mega__list">
+              <li><a class="mega__item" href="skills/bpm/">
+                <span class="dropdown__icon dropdown__icon--bpm"><img src="assets/images/nav/bpm-icon.svg" alt=""></span>
+                <span class="mega__text"><span class="mega__title">Business Process Management</span><span class="mega__desc">Design eForms and automate approval workflows</span></span>
+              </a></li>
+              <li><a class="mega__item" href="skills/km/">
+                <span class="dropdown__icon dropdown__icon--km"><img src="assets/images/nav/km-icon.svg" alt=""></span>
+                <span class="mega__text"><span class="mega__title">Knowledge Management</span><span class="mega__desc">Search, summarize and share company knowledge</span></span>
+              </a></li>
+              <li><span class="mega__item is-disabled" aria-disabled="true">
+                <span class="dropdown__icon dropdown__icon--iso"><img src="assets/images/nav/iso-icon.svg" alt=""></span>
+                <span class="mega__text"><span class="mega__title">ISO Management <span class="mega__soon">Coming soon</span></span><span class="mega__desc">Keep your organization audit-ready</span></span>
+              </span></li>
+            </ul>
+          </div>
+        </li>
+        <li><a class="nav__link" href="articles/">Articles</a></li>
+        <li><a class="btn btn--nav" href="https://www.hundredplus.com/ecoform/jsQZ" target="_blank" rel="noopener" data-demo-open>Book a Demo</a></li>
       </ul>
-    </li>
-    <li class="drawer__links">
-      <a href="articles/">Articles</a>
-    </li>
-
-    <li>
-      <div class="drawer-lang">
-        <a href="https://www.xninja.biz/en/" hreflang="en" aria-current="true">EN</a>
-        <a href="https://www.xninja.biz/tw/" hreflang="zh-Hant-TW">TW</a>
-        <a href="https://www.xninja.biz/th/" hreflang="th">TH</a>
-        <a href="https://www.xninja.biz/idn/" hreflang="id">ID</a>
+      <div class="lang dropdown">
+        <button class="dropdown__btn" type="button" aria-expanded="false" aria-controls="lang-menu">
+          EN <img src="assets/images/nav/chevron-down.svg" alt="" width="20" height="20">
+        </button>
+        <div class="dropdown__menu" id="lang-menu" hidden>
+          <a href="https://www.xninja.biz/en/" lang="en" hreflang="en" aria-current="true">English</a>
+          <a href="https://www.xninja.biz/tw/" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a>
+          <a href="https://www.xninja.biz/th/" lang="th" hreflang="th">ไทย</a>
+          <a href="https://www.xninja.biz/idn/" lang="id" hreflang="id">Bahasa Indonesia</a>
+        </div>
       </div>
-    </li>
-  </ul>
-</div>
+    </div>
+  </nav>
+</header>

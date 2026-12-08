@@ -26,117 +26,79 @@
       .catch((err) => console.error("Footer load failed:", err));
   }
 
-  // ── 2. Init all interactions ────────────────────────────────
+  // ── 2. Init all interactions (same behaviour as the new site's nav) ──
   function initNavbar() {
-    initLangDropdown();
-    initHamburger();
-    highlightActiveLink();
-    initScrollFrost();
-    initMegaMenu();
+    initScrolled();
+    initMobileMenu();
+    initDropdowns();
+    markCurrentPage();
   }
 
-  // Frost navbar on scroll
-  function initScrollFrost() {
-    const navbar = document.querySelector(".navbar");
-    if (!navbar) return;
-
-    window.addEventListener("scroll", () => {
-      if (window.scrollY > 10) {
-        navbar.style.background = "rgba(255, 255, 255, 0.85)";
-      } else {
-        navbar.style.background = "rgba(255, 255, 255, 0)";
-      }
-    });
+  // Header gets a white background + shadow once the page scrolls
+  function initScrolled() {
+    const header = document.querySelector(".site-header");
+    if (!header) return;
+    const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
   }
 
-  function initMegaMenu(root = document) {
-    const item = root.querySelector(".navbar__has-mega");
-    if (!item) return;
-    const trigger = item.querySelector(".navbar__products-trigger");
-    if (!trigger) return;
-
-    const open = () => {
-      item.classList.add("is-open");
-      trigger.setAttribute("aria-expanded", "true");
-    };
-    const close = () => {
-      item.classList.remove("is-open");
-      trigger.setAttribute("aria-expanded", "false");
-    };
-
-    trigger.addEventListener("click", (e) => {
-      e.preventDefault();
-      item.classList.contains("is-open") ? close() : open();
-    });
-
-    document.addEventListener("click", (e) => {
-      if (!item.contains(e.target)) close();
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") close();
-    });
-  }
-
-  // Language dropdown
-  function initLangDropdown() {
-    const toggle = document.getElementById("langToggle");
-    const dropdown = document.getElementById("langDropdown");
-    if (!toggle || !dropdown) return;
-
+  // Mobile menu (hamburger)
+  function initMobileMenu() {
+    const toggle = document.querySelector(".nav__toggle");
+    const menu = document.getElementById("nav-menu");
+    if (!toggle || !menu) return;
     toggle.addEventListener("click", () => {
-      const isOpen = dropdown.classList.toggle("is-open");
-      toggle.setAttribute("aria-expanded", isOpen);
+      const open = toggle.getAttribute("aria-expanded") === "true";
+      toggle.setAttribute("aria-expanded", String(!open));
+      menu.classList.toggle("is-open", !open);
     });
+    menu.addEventListener("click", (e) => {
+      if (e.target.closest("a[href]")) {
+        toggle.setAttribute("aria-expanded", "false");
+        menu.classList.remove("is-open");
+      }
+    });
+  }
 
+  // Dropdowns (Skills, language)
+  function initDropdowns() {
+    const dropdowns = Array.from(document.querySelectorAll(".site-header .dropdown"));
+    const setDropdown = (dd, open) => {
+      const btn = dd.querySelector(".dropdown__btn");
+      const list = document.getElementById(btn.getAttribute("aria-controls"));
+      btn.setAttribute("aria-expanded", String(open));
+      list.hidden = !open;
+    };
+    dropdowns.forEach((dd) => {
+      const btn = dd.querySelector(".dropdown__btn");
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const open = btn.getAttribute("aria-expanded") !== "true";
+        dropdowns.forEach((other) => { if (other !== dd) setDropdown(other, false); });
+        setDropdown(dd, open);
+      });
+    });
     document.addEventListener("click", (e) => {
-      if (!toggle.contains(e.target) && !dropdown.contains(e.target)) {
-        dropdown.classList.remove("is-open");
-        toggle.setAttribute("aria-expanded", false);
-      }
+      dropdowns.forEach((dd) => { if (!dd.contains(e.target)) setDropdown(dd, false); });
     });
-
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && dropdown.classList.contains("is-open")) {
-        dropdown.classList.remove("is-open");
-        toggle.setAttribute("aria-expanded", false);
-        toggle.focus();
-      }
+      if (e.key !== "Escape") return;
+      dropdowns.forEach((dd) => {
+        const btn = dd.querySelector(".dropdown__btn");
+        if (btn.getAttribute("aria-expanded") === "true") { setDropdown(dd, false); btn.focus(); }
+      });
     });
   }
 
-  // Hamburger / drawer
-  function initHamburger() {
-    const hamburger = document.getElementById("hamburger");
-    const drawer = document.getElementById("navDrawer");
-    if (!hamburger || !drawer) return;
-
-    function openDrawer() {
-      drawer.classList.add("is-open");
-    }
-
-    function closeDrawer() {
-      drawer.classList.remove("is-open");
-    }
-
-    hamburger.addEventListener("click", () => {
-      drawer.classList.contains("is-open") ? closeDrawer() : openDrawer();
-    });
-  }
-
-  // Highlight active nav link
-  function highlightActiveLink() {
-    const links = document.querySelectorAll(
-      ".navbar__links a, .navbar__drawer a",
-    );
-    const current = window.location.pathname;
-    links.forEach((link) => {
-      const path = link.pathname || "";
-      const isArticles =
-        link.getAttribute("href") === "articles/" &&
-        current.indexOf(path) === 0;
-      if (link.getAttribute("href") === current || isArticles) {
-        link.style.color = "#1a5ce5";
-        link.style.fontWeight = "600";
+  // Current page: link turns blue (About Us, Articles, Skills + the skill in the menu)
+  function markCurrentPage() {
+    const here = window.location.pathname;
+    document.querySelectorAll(".site-header a.nav__link, .site-header a.mega__item").forEach((link) => {
+      if (here.indexOf(link.pathname) === 0) {
+        link.setAttribute("aria-current", "page");
+        const item = link.closest(".nav__item");
+        if (item) item.classList.add("is-current");
       }
     });
   }
