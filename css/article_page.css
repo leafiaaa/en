@@ -515,10 +515,10 @@ body:has(.article-page) {
     max-width: 100%;
   }
 }
-/* "See other articles →" at the bottom right of every article */
+/* "See other articles →" at the bottom left of every article */
 .article-page__content > .article-page__more {
   margin-top: var(--space-12);
-  text-align: right;
+  text-align: left;
 }
 .article-page__more a,
 .article-page__more a:visited {
