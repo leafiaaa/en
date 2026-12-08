@@ -51,11 +51,17 @@
 /* ---------- Header / navigation (sticky) ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 50;
+  transition: box-shadow .25s ease;
+}
+/* the frosted background sits on its own layer, so the Skills menu below the bar stays solid white */
+.site-header::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
   background: rgba(248, 248, 248, .88);
   -webkit-backdrop-filter: saturate(160%) blur(12px); backdrop-filter: saturate(160%) blur(12px);
-  transition: box-shadow .25s ease, background-color .25s ease;
+  transition: background-color .25s ease;
 }
-.site-header.is-scrolled { background: rgba(255, 255, 255, .94); box-shadow: 0 6px 24px rgba(13, 42, 91, .08); }
+.site-header.is-scrolled { box-shadow: 0 6px 24px rgba(13, 42, 91, .08); }
+.site-header.is-scrolled::before { background: rgba(255, 255, 255, .94); }
 .nav {
   max-width: var(--max); height: var(--header-h); margin: 0 auto; padding: 22px var(--gutter);
   display: flex; align-items: center; justify-content: space-between;
@@ -86,28 +92,100 @@
 .dropdown__menu a { display: block; padding: 10px 12px; border-radius: 8px; font-weight: 500; font-size: 15px; color: var(--navy); }
 .dropdown__menu a:hover, .dropdown__menu a[aria-current] { background: #e8f0fc; color: var(--blue); }
 
-/* Skills mega menu */
-.mega { min-width: 460px; padding: 22px 18px 18px; border-radius: 16px; }
-.mega__head { padding: 0 12px 12px; margin-bottom: 8px; border-bottom: 1px solid #edf0f5; font-weight: 700; font-size: 13px; letter-spacing: .6px; text-transform: uppercase; color: var(--navy-2); }
-.mega__list { display: flex; flex-direction: column; gap: 4px; }
-.dropdown__menu .mega__item { display: flex; align-items: center; gap: 16px; padding: 12px; border-radius: 12px; }
-.mega__text { display: flex; flex-direction: column; gap: 3px; }
-.mega__title { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 16px; color: var(--navy); white-space: nowrap; }
-.mega__desc { font-weight: 400; font-size: 13px; color: var(--grey-500); }
-.mega__item:hover .mega__title, .mega__item[aria-current] .mega__title { color: var(--blue); }
-.mega__soon { padding: 2px 8px; border-radius: 100px; background: #e7f6f6; color: #2fa9ad; font-weight: 700; font-size: 11px; letter-spacing: .2px; }
-.mega__item.is-disabled { cursor: default; }
-.mega__item.is-disabled .mega__title { color: #8a93a6; }
-.dropdown__icon { flex: none; width: 44px; height: 40px; border-radius: 11px; display: flex; align-items: center; justify-content: center; }
-.dropdown__icon img { width: 22px; height: auto; }
-.dropdown__icon--bpm { background: linear-gradient(to bottom, #355caa, #4c74b9); }
-.dropdown__icon--km { background: linear-gradient(to bottom, #589d43, #6bbc45); }
-.dropdown__icon--iso { background: linear-gradient(to bottom, #59b5b7, #46c2c3); opacity: .6; }
-
 .lang { width: 213px; display: flex; justify-content: flex-end; }
 .lang .dropdown__btn { display: inline-flex; align-items: center; gap: 3px; height: 35px; font-weight: 500; font-size: 18px; }
 .lang .dropdown__menu { left: auto; right: 0; transform: none; min-width: 140px; }
 .lang .dropdown__menu a:hover, .lang .dropdown__menu a[aria-current] { background: none; }   /* desktop language options: blue text only */
+
+/* ---------- Skills menu (the old site's design: "xNinja Skills", blue links with ›) ---------- */
+.skills-menu { position: relative; }
+/* Skills turns blue and its arrow flips while the menu is open (hover, keyboard or click) */
+.skills-menu:hover > .nav__link,
+.skills-menu:has(:focus-visible) > .nav__link,
+.skills-menu.is-open > .nav__link { color: var(--blue); }
+.skills-menu:hover > .nav__link img,
+.skills-menu:has(:focus-visible) > .nav__link img,
+.skills-menu.is-open > .nav__link img {
+  transform: rotate(180deg);
+  filter: invert(20%) sepia(96%) saturate(3600%) hue-rotate(213deg) brightness(91%);
+}
+
+.skills-menu__panel {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  width: min(400px, 92vw);
+  padding: 26px 30px 30px;
+  background: rgba(255, 255, 255, 0.98);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: var(--radius-lg, 14px);
+  box-shadow:
+    0 24px 60px -20px rgba(15, 23, 42, 0.28),
+    0 2px 8px rgba(15, 23, 42, 0.06);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+  z-index: 60;
+}
+/* invisible hover bridge across the gap so the menu stays open */
+.skills-menu__panel::before {
+  content: "";
+  position: absolute;
+  top: -16px;
+  left: 0;
+  right: 0;
+  height: 16px;
+}
+/* blue accent at the top */
+.skills-menu__panel::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 64px;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: #1e54ff;
+}
+.skills-menu:hover .skills-menu__panel,
+.skills-menu:has(:focus-visible) .skills-menu__panel,
+.skills-menu.is-open .skills-menu__panel {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+.skills-menu__title {
+  margin: 0 0 18px;
+  font-family: var(--font-en, "Montserrat", sans-serif);
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+  color: var(--color-ink, #0b1020);
+}
+.skills-menu__list { display: grid; gap: 4px; }
+.skills-menu__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md, 8px);
+  font-family: var(--font-en);
+  font-size: 1rem;
+  line-height: 1.4;
+  color: #1e54ff;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.site-header .skills-menu__link { color: #1e54ff; }
+.skills-menu__link:hover { background: rgba(30, 84, 255, 0.08); transform: translateX(2px); }
+.skills-menu__chev { transition: transform 0.15s ease; }
+.skills-menu__link:hover .skills-menu__chev { transform: translateX(4px); }
 
 /* ---------- Responsive ---------- */
 /* four menu items: keep labels on one line and tighten spacing on narrower desktops */
@@ -144,11 +222,18 @@
   .nav__menu.is-open { display: flex; }
   .nav__links { flex-direction: column; align-items: stretch; gap: 18px; }
   .dropdown__menu { position: static; transform: none; box-shadow: none; padding: 6px 0 0; min-width: 0; }
-  .mega { padding: 8px 0 0; }
-  .mega__head { padding: 0 4px 8px; }
-  .dropdown__menu .mega__item { padding: 10px 4px; }
-  .mega__title { white-space: normal; flex-wrap: wrap; }
   .lang { width: auto; justify-content: flex-start; }
+  /* Skills menu inside the mobile card: opens below "Skills" when tapped */
+  .skills-menu:hover .skills-menu__panel, .skills-menu:has(:focus-visible) .skills-menu__panel { opacity: 0; visibility: hidden; }
+  .skills-menu:not(.is-open):hover > .nav__link img, .skills-menu:not(.is-open):focus-within > .nav__link img { transform: none; }
+  .skills-menu__panel, .skills-menu.is-open .skills-menu__panel {
+    position: static; display: none; width: auto; transform: none; padding: 10px 0 0;
+    background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  .skills-menu.is-open .skills-menu__panel { display: block; opacity: 1; visibility: visible; }
+  .skills-menu__panel::before, .skills-menu__panel::after { display: none; }
+  .skills-menu__title { display: none; }
+  .skills-menu__link { padding: 10px 4px; }
   /* Book a Demo: just shimmering text like the homepage slogan (no outline) */
   .btn--nav {
     width: auto; height: auto; padding: 0; border: 0; border-radius: 0; justify-content: flex-start; font-weight: 600;
@@ -176,6 +261,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nav__link, .dropdown__btn img, .site-header { transition: none; }
+  .nav__link, .dropdown__btn img, .site-header, .skills-menu__panel, .skills-menu__link { transition: none; }
   .btn--nav { animation: none; }
 }

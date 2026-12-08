@@ -12,25 +12,25 @@
     <div class="nav__menu" id="nav-menu">
       <ul class="nav__links">
         <li><a class="nav__link" href="about/">About Us</a></li>
-        <li class="nav__item dropdown">
-          <button class="nav__link dropdown__btn" type="button" aria-expanded="false" aria-controls="skills-menu">
+        <li class="nav__item skills-menu">
+          <button class="nav__link dropdown__btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="skills-menu">
             Skills <img src="assets/images/nav/chevron-down.svg" alt="" width="20" height="20">
           </button>
-          <div class="dropdown__menu mega" id="skills-menu" hidden>
-            <p class="mega__head">Master Skills</p>
-            <ul class="mega__list">
-              <li><a class="mega__item" href="skills/bpm/">
-                <span class="dropdown__icon dropdown__icon--bpm"><img src="assets/images/nav/bpm-icon.svg" alt=""></span>
-                <span class="mega__text"><span class="mega__title">Business Process Management</span><span class="mega__desc">Design eForms and automate approval workflows</span></span>
-              </a></li>
-              <li><a class="mega__item" href="skills/km/">
-                <span class="dropdown__icon dropdown__icon--km"><img src="assets/images/nav/km-icon.svg" alt=""></span>
-                <span class="mega__text"><span class="mega__title">Knowledge Management</span><span class="mega__desc">Search, summarize and share company knowledge</span></span>
-              </a></li>
-              <li><span class="mega__item is-disabled" aria-disabled="true">
-                <span class="dropdown__icon dropdown__icon--iso"><img src="assets/images/nav/iso-icon.svg" alt=""></span>
-                <span class="mega__text"><span class="mega__title">ISO Management <span class="mega__soon">Coming soon</span></span><span class="mega__desc">Keep your organization audit-ready</span></span>
-              </span></li>
+          <div class="skills-menu__panel" id="skills-menu" role="menu" aria-label="Skills">
+            <h3 class="skills-menu__title">xNinja Skills</h3>
+            <ul class="skills-menu__list">
+              <li>
+                <a class="skills-menu__link" href="skills/bpm/" role="menuitem">
+                  <span>Business Process Management</span>
+                  <span class="skills-menu__chev" aria-hidden="true">&gt;</span>
+                </a>
+              </li>
+              <li>
+                <a class="skills-menu__link" href="skills/km/" role="menuitem">
+                  <span>Knowledge Management</span>
+                  <span class="skills-menu__chev" aria-hidden="true">&gt;</span>
+                </a>
+              </li>
             </ul>
           </div>
         </li>

@@ -31,6 +31,7 @@
     initScrolled();
     initMobileMenu();
     initDropdowns();
+    initSkillsMenu();
     markCurrentPage();
   }
 
@@ -91,10 +92,33 @@
     });
   }
 
+  // Skills menu: opens on hover (CSS); click / tap / Esc handled here
+  function initSkillsMenu() {
+    const item = document.querySelector(".site-header .skills-menu");
+    if (!item) return;
+    const btn = item.querySelector(".dropdown__btn");
+    const set = (open) => {
+      item.classList.toggle("is-open", open);
+      btn.setAttribute("aria-expanded", String(open));
+    };
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      set(!item.classList.contains("is-open"));
+    });
+    document.addEventListener("click", (e) => { if (!item.contains(e.target)) set(false); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      if (item.classList.contains("is-open") || item.contains(document.activeElement)) {
+        set(false);
+        if (item.contains(document.activeElement)) document.activeElement.blur();
+      }
+    });
+  }
+
   // Current page: link turns blue (About Us, Articles, Skills + the skill in the menu)
   function markCurrentPage() {
     const here = window.location.pathname;
-    document.querySelectorAll(".site-header a.nav__link, .site-header a.mega__item").forEach((link) => {
+    document.querySelectorAll(".site-header a.nav__link, .site-header a.skills-menu__link").forEach((link) => {
       if (here.indexOf(link.pathname) === 0) {
         link.setAttribute("aria-current", "page");
         const item = link.closest(".nav__item");
