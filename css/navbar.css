@@ -59,33 +59,35 @@
 .navbar__links .active {
   color: none !important;
 }
-/* Language dropdown */
+/* Language dropdown (same look as the new site: "EN ⌄" button, white card with full language names) */
 .navbar__lang {
   position: relative;
   margin-left: auto;
 }
 
 .lang-toggle {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: var(--space-1);
-  background: rgba(255, 255, 255, 95) !important;
+  gap: 3px;
+  height: 35px;
+  background: none;
   border: none;
   cursor: pointer;
   font-family: var(--font-en);
   font-size: var(--scale-sm);
   font-weight: var(--weight-medium);
   color: var(--color-ink);
-  padding: var(--space-2) var(--space-2);
+  padding: 0;
   transition: color var(--transition-base);
 }
 
-.lang-toggle:hover {
+.lang-toggle:hover,
+.lang-toggle[aria-expanded="true"] {
   color: var(--color-blue);
 }
 
 .lang-arrow {
-  transition: transform var(--transition-base);
+  transition: transform 0.2s;
 }
 
 .lang-toggle[aria-expanded="true"] .lang-arrow {
@@ -95,16 +97,13 @@
 .lang-dropdown {
   display: none;
   position: absolute;
-  top: calc(100% + var(--space-2));
+  top: calc(100% + 12px);
   right: 0;
-  background: rgba(255, 255, 255, 95) !important;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-lg);
-  list-style: none;
-  margin: 0;
-  padding: var(--space-1);
-  min-width: 80px;
+  min-width: 140px;
+  padding: 8px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(13, 42, 91, 0.16);
   z-index: var(--z-dropdown);
 }
 
@@ -112,24 +111,21 @@
   display: block;
 }
 
-.lang-dropdown li button {
+.lang-dropdown a {
   display: block;
-  width: 100%;
-  text-align: left;
-  background: rgba(255, 255, 255, 95) !important;
-  border: none;
-  cursor: pointer;
-  padding: var(--space-2) var(--space-3);
+  padding: 10px 12px;
+  border-radius: 8px;
   font-family: var(--font-en);
-  font-size: var(--scale-sm);
+  font-size: 15px;
   font-weight: var(--weight-medium);
-  color: var(--color-ink);
-  border-radius: var(--radius-sm);
-  transition: background var(--transition-fast);
+  color: #0d2a5b;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s;
 }
 
-.lang-dropdown li button:hover {
-  background: var(--color-blue-subtle);
+.lang-dropdown a:hover,
+.lang-dropdown a[aria-current] {
   color: var(--color-blue);
 }
 
@@ -256,24 +252,35 @@
 }
 .drawer-lang {
   display: flex;
-  gap: var(--space-2);
+  gap: 8px;
+  padding-top: 4px;
 }
 
-.drawer-lang button {
-  background: var(--color-blue-subtle);
-  border: none;
-  border-radius: var(--radius-sm);
-  padding: var(--space-2) var(--space-3);
+/* mobile: always-visible language chips (EN / TW / TH / ID), current one filled */
+.navbar__drawer ul li .drawer-lang a {
+  display: inline-block;
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 6px;
+  background: #e8f0fc;
   font-family: var(--font-en);
-  font-size: var(--scale-xs);
-  font-weight: var(--weight-semibold);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
   color: var(--color-blue);
-  cursor: pointer;
+  text-decoration: none;
   transition: background var(--transition-fast);
 }
 
-.drawer-lang button:hover {
-  background: var(--color-blue-muted);
+.navbar__drawer ul li .drawer-lang a:not([aria-current]):hover {
+  background: #d6e5fb;
+  color: var(--color-blue);
+}
+
+.navbar__drawer ul li .drawer-lang a[aria-current] {
+  background: var(--color-blue);
+  color: #fff;
 }
 
 .navbar__overlay {

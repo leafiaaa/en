@@ -1,0 +1,116 @@
+/* ==========================================================================
+   Event articles: sections, lists, figures, "← Articles" link and the photo
+   collages that open a swipeable slideshow (js/gallery.js).
+   Ported from the new site (xninja-new-v2, assets/css/pages/article.css).
+   ========================================================================== */
+
+/* back to the Articles page */
+.article-page__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: var(--space-6);
+  font-family: var(--font-en);
+  font-weight: var(--weight-medium);
+  font-size: 15px;
+  color: var(--color-ink-tertiary);
+  text-decoration: none;
+  transition: color 0.2s, gap 0.2s;
+}
+.article-page__back:hover,
+.article-page__back:focus-visible {
+  color: var(--color-blue);
+  gap: 12px;
+}
+
+/* articles without a table of contents use the full width */
+.article-page__layout--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+.article-page__layout--single .article-page__content {
+  max-width: 880px;
+}
+
+/* sections */
+.article-section {
+  scroll-margin-top: 80px;
+}
+.article-section > * + * {
+  margin-top: var(--space-5);
+}
+.article-section + .article-section {
+  margin-top: var(--space-12);
+}
+.article-page__content .article-section > h2:first-child {
+  margin-top: 0;
+}
+.article-section em {
+  font-style: italic;
+  font-weight: var(--weight-medium);
+}
+
+/* bulleted lists */
+.article-list {
+  margin: 0;
+  padding-left: var(--space-8);
+  list-style: disc;
+  color: var(--color-ink-secondary);
+}
+.article-list li + li {
+  margin-top: var(--space-3);
+}
+
+/* single photos */
+figure.media {
+  margin-left: 0;
+  margin-right: 0;
+}
+figure.media img {
+  margin-inline: 0;
+  max-width: 100%;
+  border-radius: 16px;
+}
+
+/* photo collage → click a photo to open a swipeable slideshow */
+.gallery { display: flex; flex-direction: column; gap: 12px; }
+.gallery__row { display: flex; gap: 12px; }
+.gallery__col { display: flex; flex-direction: column; gap: 12px; flex: calc(var(--ar)) 1 0; min-width: 0; }
+.gallery__col > .gallery__item { flex: 1 1 auto; aspect-ratio: auto; }
+.gallery__item {
+  flex: calc(var(--ar)) 1 0; min-width: 0; aspect-ratio: var(--ar);
+  padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: #d9d9d9; cursor: zoom-in;
+}
+.gallery__item img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
+.gallery__item:hover img { transform: scale(1.04); }
+.gallery__item:focus-visible { outline: 3px solid var(--color-blue); outline-offset: 2px; }
+
+.lightbox { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; background: rgba(10, 18, 34, 0.94); color: #fff; font-family: var(--font-en); }
+.lightbox[hidden] { display: none; }
+.lightbox__bar { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; font-size: 15px; }
+.lightbox__track { flex: 1; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior: contain; }
+.lightbox__track::-webkit-scrollbar { display: none; }
+.lightbox__slide { flex: 0 0 100%; scroll-snap-align: center; display: flex; align-items: center; justify-content: center; padding: 0 72px 40px; }
+.lightbox__slide img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; }
+.lightbox__btn {
+  display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px;
+  border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.14); color: #fff;
+  font-size: 24px; line-height: 1; cursor: pointer; transition: background 0.2s;
+}
+.lightbox__btn:hover, .lightbox__btn:focus-visible { background: rgba(255, 255, 255, 0.28); }
+.lightbox__btn:disabled { opacity: 0.3; cursor: default; }
+.lightbox__nav { position: absolute; top: 50%; transform: translateY(-50%); }
+.lightbox__nav--prev { left: 16px; }
+.lightbox__nav--next { right: 16px; }
+body.has-lightbox { overflow: hidden; }
+
+@media (max-width: 760px) {
+  .article-section + .article-section { margin-top: var(--space-10); }
+  .gallery, .gallery__row, .gallery__col { gap: 8px; }
+  .gallery__item { border-radius: 8px; }
+  .lightbox__slide { padding: 0 12px 24px; }
+  .lightbox__nav { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery__item img, .article-page__back { transition: none; }
+}

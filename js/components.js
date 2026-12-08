@@ -81,7 +81,6 @@
   function initLangDropdown() {
     const toggle = document.getElementById("langToggle");
     const dropdown = document.getElementById("langDropdown");
-    const currentLabel = document.getElementById("langCurrent");
     if (!toggle || !dropdown) return;
 
     toggle.addEventListener("click", () => {
@@ -96,25 +95,13 @@
       }
     });
 
-    document.querySelectorAll("[data-lang]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const lang = btn.dataset.lang;
-        currentLabel.textContent = btn.textContent.trim();
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && dropdown.classList.contains("is-open")) {
         dropdown.classList.remove("is-open");
         toggle.setAttribute("aria-expanded", false);
-
-        if (lang === "tw") {
-          window.location.href = "/tw.html";
-        } else if (lang === "en") {
-          window.location.href = "/index.html";
-        }
-      });
+        toggle.focus();
+      }
     });
-
-    const params = new URLSearchParams(window.location.search);
-    const activeLang = params.get("lang") || "en";
-    const map = { en: "EN", tw: "TW", th: "TH", idn: "IDN" };
-    if (map[activeLang]) currentLabel.textContent = map[activeLang];
   }
 
   // Hamburger / drawer
@@ -143,7 +130,11 @@
     );
     const current = window.location.pathname;
     links.forEach((link) => {
-      if (link.getAttribute("href") === current) {
+      const path = link.pathname || "";
+      const isArticles =
+        link.getAttribute("href") === "articles/" &&
+        current.indexOf(path) === 0;
+      if (link.getAttribute("href") === current || isArticles) {
         link.style.color = "#1a5ce5";
         link.style.fontWeight = "600";
       }
