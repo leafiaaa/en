@@ -1,11 +1,8 @@
 /* =========================================================
-   HOMEPAGE — every section uses the hero's background
+   HOMEPAGE — the articles section uses the hero's background
    (light blue at the top fading to white: css/hero.css .hero)
    ========================================================= */
-.hero ~ .skills,
-.hero ~ .challenge,
-.hero ~ .home-articles,
-.hero ~ .faq {
+.home-articles {
   background: linear-gradient(180deg, #dfeefc 0%, #d9ecff 45%, #ffffff 100%);
 }
 
