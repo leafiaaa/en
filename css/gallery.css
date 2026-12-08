@@ -4,25 +4,6 @@
    Ported from the new site (xninja-new-v2, assets/css/pages/article.css).
    ========================================================================== */
 
-/* back to the Articles page */
-.article-page__back {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: var(--space-6);
-  font-family: var(--font-en);
-  font-weight: var(--weight-medium);
-  font-size: 15px;
-  color: var(--color-ink-tertiary);
-  text-decoration: none;
-  transition: color 0.2s, gap 0.2s;
-}
-.article-page__back:hover,
-.article-page__back:focus-visible {
-  color: var(--color-blue);
-  gap: 12px;
-}
-
 /* articles without a table of contents use the full width */
 .article-page__layout--single {
   grid-template-columns: minmax(0, 1fr);
@@ -112,5 +93,5 @@ body.has-lightbox { overflow: hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gallery__item img, .article-page__back { transition: none; }
+  .gallery__item img { transition: none; }
 }

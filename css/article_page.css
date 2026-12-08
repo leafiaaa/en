@@ -515,3 +515,28 @@ body:has(.article-page) {
     max-width: 100%;
   }
 }
+/* "See other articles →" at the bottom right of every article */
+.article-page__content > .article-page__more {
+  margin-top: var(--space-12);
+  text-align: right;
+}
+.article-page__more a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-en);
+  font-weight: var(--weight-semibold);
+  font-size: 16px;
+  color: var(--color-blue);
+  text-decoration: none;
+  transition: gap 0.2s;
+}
+.article-page__more a:hover,
+.article-page__more a:focus-visible {
+  gap: 12px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .article-page__more a { transition: none; }
+}
