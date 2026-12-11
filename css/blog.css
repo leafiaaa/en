@@ -97,7 +97,7 @@ body.blog-page { background: #f8f8f8; }
   -webkit-tap-highlight-color: transparent;
 }
 .blog-card:hover, .blog-card:focus-within { transform: translateY(-4px); box-shadow: -3px 12px 14px 0 #d3eaff; border-color: #cfe0fb; }
-.blog-card__img { width: 100%; height: auto; aspect-ratio: 1200 / 514; object-fit: cover; border-radius: 10px; }
+.blog-card__img { width: 100%; height: auto; border-radius: 10px; } /* own proportions: never cropped */
 .blog-card__title { padding: 0 6px; font-weight: 600; font-size: 19px; line-height: 1.35; color: var(--ink); transition: color .2s; }
 .blog-card:hover .blog-card__title, .blog-card:focus-within .blog-card__title { color: var(--blue); }
 .blog-card__link::after { content: ""; position: absolute; inset: 0; border-radius: 16px; }

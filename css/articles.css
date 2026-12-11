@@ -41,7 +41,7 @@
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: rgba(30, 40, 60, .06); opacity: 0; transition: opacity .18s ease;
 }
-.home-post__thumb { display: block; width: 324px; height: 139px; border-radius: 20px; object-fit: cover; flex: none; margin: 0; }
+.home-post__thumb { display: block; width: 100%; height: auto; border-radius: 20px; flex: none; margin: 0; } /* own proportions: never cropped */
 .home-post__meta {
   height: 49px; margin-top: -9px; display: flex; align-items: center; gap: 17px;
   font-weight: 600; font-size: 16px; line-height: 24px; color: #333; flex: none;
@@ -84,7 +84,7 @@
   .home-articles__title { font-size: 26px; }
   .home-articles__desc { font-size: 17px; }
   .home-post { width: min(372px, 100%); height: auto; min-height: 480px; }
-  .home-post__thumb { width: 100%; height: auto; aspect-ratio: 324 / 139; }
+
 }
 @media (prefers-reduced-motion: reduce) {
   .home-post, .home-articles__more, .home-articles__more svg { transition: none; }
